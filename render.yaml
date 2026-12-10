@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: bankroll-mines-av-237-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DB_PATH
+        value: data/bot.db
+      - key: CURRENCY
+        value: "€"
+      - key: TZ_NAME
+        value: Africa/Lome
+      - key: FREE_SESSION_LIMIT
+        value: "10"
+      - key: PREMIUM_7D_STARS
+        value: "100"
+      - key: PREMIUM_30D_STARS
+        value: "300"

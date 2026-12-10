@@ -1,0 +1,27 @@
+[Unit]
+Description=Telegram Bot - Gestion de bankroll Mines & Aviator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# ⚠️ Adapte ces deux lignes à ton serveur
+User=botuser
+WorkingDirectory=/home/botuser/casino-bankroll-bot
+
+ExecStart=/home/botuser/casino-bankroll-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=casino-bot
+
+# Sécurité
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/botuser/casino-bankroll-bot/data
+
+[Install]
+WantedBy=multi-user.target
